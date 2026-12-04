@@ -15,7 +15,6 @@ import {
   generateClaudeCodeCommand,
   generateClaudeDesktopConfig,
   generateCursorConfig,
-  generateReadmeMarkdown,
   generateTypeScriptServerCode,
   generateWindsurfConfig,
 } from './configExporters';
@@ -170,7 +169,7 @@ test('parseImportedServerJson supports MCP manifest, tools array, Claude config,
   }
 });
 
-test('config exporters generate valid Claude Code, Claude Desktop, Cursor, Windsurf, TS server, and README', () => {
+test('config exporters generate valid Claude Code, Claude Desktop, Cursor, Windsurf, and TS server', () => {
   const server = cloneTemplate('postgres-reader');
 
   const claudeCli = generateClaudeCodeCommand(server);
@@ -190,8 +189,4 @@ test('config exporters generate valid Claude Code, Claude Desktop, Cursor, Winds
   assert.ok(tsCode.includes('@modelcontextprotocol/sdk/server/index.js'));
   assert.ok(tsCode.includes('query_readonly'));
   assert.ok(tsCode.includes('postgres://analytics/public/tables'));
-
-  const readme = generateReadmeMarkdown(server);
-  assert.ok(readme.includes('# MCP Studio'));
-  assert.ok(readme.includes('MIT © aks'));
 });

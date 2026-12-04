@@ -14,7 +14,6 @@ import { PlaygroundView } from './components/PlaygroundView';
 import { TokenAuditorView } from './components/TokenAuditorView';
 import { ExportConfigView } from './components/ExportConfigView';
 import { ImportModal } from './components/ImportModal';
-import { ReadmeModal } from './components/ReadmeModal';
 import { Footer } from './components/Footer';
 import { Toast, type ToastMessage } from './components/Toast';
 
@@ -47,7 +46,6 @@ export default function App() {
     return null;
   });
   const [importOpen, setImportOpen] = useState(false);
-  const [readmeOpen, setReadmeOpen] = useState(false);
   const [mobileSidebarOpen, setMobileSidebarOpen] = useState(false);
   const [toast, setToast] = useState<ToastMessage | null>(null);
   const sampleCycleRef = useRef(0);
@@ -258,7 +256,6 @@ export default function App() {
         activeTab={activeTab}
         onSelectTab={setActiveTab}
         onLoadSample={handleLoadSampleData}
-        onOpenReadme={() => setReadmeOpen(true)}
         onToggleMobileMenu={() => setMobileSidebarOpen((v) => !v)}
         auditIssueCount={audit.issues.length}
       />
@@ -349,14 +346,6 @@ export default function App() {
         open={importOpen}
         onClose={() => setImportOpen(false)}
         onImportRaw={handleImportRaw}
-      />
-
-      <ReadmeModal
-        open={readmeOpen}
-        server={server}
-        onClose={() => setReadmeOpen(false)}
-        onCopyText={handleCopyText}
-        onDownloadFile={handleDownloadFile}
       />
 
       <Toast toast={toast} />

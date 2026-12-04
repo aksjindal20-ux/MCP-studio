@@ -1,12 +1,11 @@
 import React from 'react';
-import { BookOpen, Database, Menu, Terminal } from 'lucide-react';
+import { Database, Menu, Terminal } from 'lucide-react';
 import type { WorkspaceTab } from '../types/mcp';
 
 interface TopBarProps {
   activeTab: WorkspaceTab;
   onSelectTab: (tab: WorkspaceTab) => void;
   onLoadSample: () => void;
-  onOpenReadme: () => void;
   onToggleMobileMenu: () => void;
   auditIssueCount: number;
 }
@@ -22,7 +21,6 @@ export const TopBar: React.FC<TopBarProps> = ({
   activeTab,
   onSelectTab,
   onLoadSample,
-  onOpenReadme,
   onToggleMobileMenu,
   auditIssueCount,
 }) => {
@@ -79,17 +77,8 @@ export const TopBar: React.FC<TopBarProps> = ({
         })}
       </nav>
 
-      {/* Zone 3: Primary Actions */}
+      {/* Zone 3: Primary Action */}
       <div className="flex items-center gap-2.5 shrink-0">
-        <button
-          type="button"
-          onClick={onOpenReadme}
-          className="inline-flex items-center gap-1.5 px-3 py-1.5 text-xs font-medium text-zinc-300 hover:text-white bg-zinc-900 hover:bg-zinc-800 border border-zinc-800 rounded-md transition-colors whitespace-nowrap shrink-0"
-        >
-          <BookOpen className="w-3.5 h-3.5 text-zinc-400" aria-hidden="true" />
-          <span className="hidden sm:inline">GitHub README</span>
-          <span className="sm:hidden">README</span>
-        </button>
         <button
           type="button"
           onClick={onLoadSample}
