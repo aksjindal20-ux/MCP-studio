@@ -1,0 +1,6 @@
+{
+  "name": "MCP Studio",
+  "description": "A visual Model Context Protocol (MCP) Server Builder, Mock Playground, Token Overhead Auditor, and Multi-Client Config Generator.",
+  "requestFramePermissions": [],
+  "majorCapabilities": []
+}
